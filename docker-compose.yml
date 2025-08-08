@@ -1,0 +1,76 @@
+version: '3.8'
+services:
+
+  node1:
+    build: .
+    container_name: roon-node1
+    volumes:
+      - ./node1:/data
+    ports:
+      - "10000:10000"   
+      - "10001:10001"  
+      - "10002:10002" 
+    command:
+      - server
+      - --data-dir=/data
+      - --chain=/data/genesis.json
+      - --grpc-address=:10000
+      - --libp2p=0.0.0.0:10001
+      - --jsonrpc=:10002
+      - --seal
+
+  node2:
+    build: .
+    container_name: roon-node2
+    volumes:
+      - ./node2:/data
+    ports:
+      - "20000:20000"
+      - "20001:20001"
+      - "20002:20002"
+    command:
+      - server
+      - --data-dir=/data
+      - --chain=/data/genesis.json
+      - --grpc-address=:20000
+      - --libp2p=0.0.0.0:20001
+      - --jsonrpc=:20002
+      - --seal
+
+  node3:
+    build: .
+    container_name: roon-node3
+    volumes:
+      - ./node3:/data
+    ports:
+      - "30000:30000"
+      - "30001:30001"
+      - "30002:30002"
+    command:
+      - server
+      - --data-dir=/data
+      - --chain=/data/genesis.json
+      - --grpc-address=:30000
+      - --libp2p=0.0.0.0:30001
+      - --jsonrpc=:30002
+      - --seal
+
+  node4:
+    build: .
+    container_name: roon-node4
+    volumes:
+      - ./node4:/data
+    ports:
+      - "40000:40000"
+      - "40001:40001"
+      - "40002:40002"
+    command:
+      - server
+      - --data-dir=/data
+      - --chain=/data/genesis.json
+      - --grpc-address=:40000
+      - --libp2p=0.0.0.0:40001
+      - --jsonrpc=0.0.0.0:40002
+      - --access-control-allow-origins="*"
+      - --seal
+
